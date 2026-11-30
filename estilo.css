@@ -2477,3 +2477,18 @@ body {
     text-align: center !important;
     font-weight: bold !important;
 }
+
+.af-link-esqueci-senha {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.af-link-esqueci-senha a {
+    color: #c77dff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.af-link-esqueci-senha a:hover {
+    text-decoration: underline;
+}

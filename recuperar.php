@@ -1,17 +1,24 @@
 <?php
+// recuperar.php - esqueci minha senha: a pessoa digita o CPF e eu mando um código de 6 dígitos pro e-mail cadastrado
+// depois ela vai pro trocar_senha.php
 session_start();
 include "cons.php";
 require_once "DLL.php";
+// enviar_email.php tem a função que manda o e-mail (usa o PHPMailer)
 require_once "enviar_email.php"; 
 
 $erro = "";
 
+// roda quando clicou em Enviar Código
 if(isset($_POST['enviar'])){
-    $cpf = preg_replace('/[^0-9]/', '', $_POST['cpf']); // Limpa o CPF
+    extract($_POST); // Cria $cpf e $enviar
+    $cpf = preg_replace('/[^0-9]/', '', $cpf); // Limpa o CPF
 
+    // procura o e-mail cadastrado nesse CPF
     $consulta = "SELECT email FROM usuarios WHERE cpf = '$cpf'";
     $resultado = banco($server, $user, $password, $db, $consulta);
 
+    // se achou o CPF pega o e-mail dele, se não achou mostra o erro (lá embaixo)
     if($linha = $resultado->fetch_assoc()){
         $email = $linha['email'];
 
@@ -26,6 +33,7 @@ if(isset($_POST['enviar'])){
 
             // Envia o e-mail
             if(enviarEmailRecuperacao($email, $token)){
+                // e-mail enviado: guarda o CPF na sessão pro trocar_senha.php saber de quem é, e vai pra lá
                 $_SESSION['recuperar_cpf'] = $cpf;
                 header("Location: trocar_senha.php");
                 exit;
@@ -52,9 +60,11 @@ if(isset($_POST['enviar'])){
 <div class="af-container">
     <div class="af-form-box">
         <h2>Recuperar Senha</h2>
+        <!-- mostra o erro, se tiver -->
         <?php if(!empty($erro)): ?>
             <div class="af-flash af-flash-erro"><?php echo $erro; ?></div>
         <?php endif; ?>
+        <!-- formulário pede só o CPF -->
         <form method="POST" action="recuperar.php">
             <div class="af-campo">
                 <label>Digite seu CPF:</label>
