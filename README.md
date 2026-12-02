@@ -10,7 +10,7 @@
 Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O projeto foi migrado de arquivos `.dat` para um banco de dados relacional robusto composto por 4 tabelas: `usuarios`, `logins`, `produtos` e `carrinho`.
 
 
-═════════════════════════════ ∘◦♡◦∘ ═════════════════════════════
+═════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════
 
  ˚⋆｡˚✿˚⋆｡˚ **Modelo Lógico do Banco de Dados** ˚⋆｡˚✿˚⋆｡˚ 
 
@@ -21,7 +21,7 @@ A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, det
 <img width="1536" height="1024" alt="banco" src="https://github.com/user-attachments/assets/4e935d27-60ba-4b81-93e3-63d2a77982d5" />
 
 
-═════════════════════════════ ∘◦♡◦∘ ═════════════════════════════
+═════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════
 
 ˚⋆｡˚✿˚⋆｡˚ **Telas do Sistema** ˚⋆｡˚✿˚⋆｡˚
 
