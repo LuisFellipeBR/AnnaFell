@@ -17,7 +17,8 @@ Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O 
 
 A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, detalhando as chaves primárias (PK), chaves estrangeiras (FK) e os relacionamentos de um para muitos (1:N).
 
-<img width="1600" height="898" alt="carrinho" src="imgReadme/carrinho" />
+
+<img width="1536" height="1024" alt="banco" src="https://github.com/user-attachments/assets/4e935d27-60ba-4b81-93e3-63d2a77982d5" />
 
 
 
@@ -30,16 +31,25 @@ A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, det
 Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce e do painel administrativo:
 
 **Vitrine / Loja**
-<IMAGEM/>
+<img width="1600" height="798" alt="visual" src="https://github.com/user-attachments/assets/bc9cb4a7-d774-4343-a44d-9a95755f8f1e" />
+
 
 **Carrinho e Checkout**
-<IMAGEM/>
+<img width="1600" height="898" alt="carrinho" src="https://github.com/user-attachments/assets/e15e3672-b821-4595-b8ef-42c80401339d" />
+
 
 **Painel do Cliente (Perfil)**
-<IMAGEM/>
+<img width="1600" height="898" alt="perfil" src="https://github.com/user-attachments/assets/03884fe4-4264-46d2-95e8-1df6d3d82d25" />
+
 
 **Painel Administrativo**
-<IMAGEM/>
+<img width="1140" height="925" alt="adm" src="https://github.com/user-attachments/assets/fb122814-cb0e-4f53-9d02-ae264bb17ca5" />
+
+<img width="1183" height="948" alt="produtos" src="https://github.com/user-attachments/assets/7f21c6df-51d3-400e-b5c5-a0c4b3c919b5" />
+
+<img width="631" height="953" alt="editproduto" src="https://github.com/user-attachments/assets/daf9187c-d0fb-4198-b4d5-d5359302f635" />
+
+
 
 
 ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
