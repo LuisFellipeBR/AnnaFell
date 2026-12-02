@@ -10,7 +10,7 @@
 Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O projeto foi migrado de arquivos `.dat` para um banco de dados relacional robusto composto por 4 tabelas: `usuarios`, `logins`, `produtos` e `carrinho`.
 
 
-═══════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════
+═════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════
 
  ˚⋆｡˚✿˚⋆｡˚ **Modelo Lógico do Banco de Dados** ˚⋆｡˚✿˚⋆｡˚ 
 
