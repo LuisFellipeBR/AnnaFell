@@ -1,10 +1,15 @@
 <?php
+// salvar_venda.php - finaliza a compra: confere o estoque, marca o carrinho como finalizado e desconta do estoque
+// no final mostra a tela de agradecimento
+// abre a sessão se ainda não estiver aberta
 if(!isset($_SESSION)) {
     session_start();
 }
+// conexão com o banco e funções
 include "cons.php";
 require_once "DLL.php";
 
+// só quem está logado pode comprar
 if (!isset($_SESSION['usuario_logado'])) {
     header("Location: nao_logado.php");
     exit();
@@ -12,24 +17,28 @@ if (!isset($_SESSION['usuario_logado'])) {
 
 extract($_POST); // $pagamento
 
+// CPF de quem está comprando
 $cpf = $_SESSION['cpf_usuario'];
 
 // ---------- Verifica se ainda há itens ----------
 $consulta = "SELECT COUNT(*) AS total FROM carrinho WHERE cpf_usuario = '$cpf' AND status = 'carrinho'";
 $res = banco($server, $user, $password, $db, $consulta);
 $row = $res->fetch_assoc();
+// carrinho vazio: não tem venda pra fazer, volta pro carrinho
 if ($row['total'] == 0) {
     header("Location: carrinho.php");
     exit();
 }
 
 // ---------- Confere estoque de TODOS os itens ----------
+// pega os itens junto com o estoque atual de cada produto
 $consulta = "SELECT c.id_produto, c.quantidade, p.estoque, p.nome
              FROM carrinho c
              INNER JOIN produtos p ON p.id = c.id_produto
              WHERE c.cpf_usuario = '$cpf' AND c.status = 'carrinho'";
 $res = banco($server, $user, $password, $db, $consulta);
 
+// lista com o nome dos produtos que não têm estoque suficiente
 $faltando = [];
 while ($linha = $res->fetch_assoc()) {
     if ($linha['quantidade'] > $linha['estoque']) {
@@ -37,6 +46,7 @@ while ($linha = $res->fetch_assoc()) {
     }
 }
 
+// se faltou estoque em qualquer item cancela tudo e volta pro carrinho com o aviso
 if (!empty($faltando)) {
     $_SESSION['flash'] = ['tipo' => 'erro', 'texto' => '❌ Estoque insuficiente para: ' . implode(', ', $faltando)];
     header("Location: carrinho.php");
@@ -52,9 +62,11 @@ if ($linha = $res->fetch_assoc()) {
 }
 
 // ---------- Gera venda ----------
+// número do pedido: data e hora + 3 números aleatórios, pra não repetir
 $numero_venda = date("YmdHis") . rand(100, 999);
 $data_hora    = date("Y-m-d H:i:s");
 
+// os itens do carrinho passam de 'carrinho' pra 'finalizado' e ganham o número da venda, a forma de pagamento e a data
 $update = "UPDATE carrinho
            SET status = 'finalizado',
                numero_venda = '$numero_venda',
@@ -68,6 +80,7 @@ $consulta = "SELECT id_produto, quantidade FROM carrinho
              WHERE cpf_usuario = '$cpf' AND numero_venda = '$numero_venda'";
 $res = banco($server, $user, $password, $db, $consulta);
 
+// pra cada item vendido, tira a quantidade do estoque do produto
 while ($linha = $res->fetch_assoc()) {
     $id_prod = (int)$linha['id_produto'];
     $qtd     = (int)$linha['quantidade'];
@@ -87,6 +100,7 @@ while ($linha = $res->fetch_assoc()) {
 <?php include "header.php"; ?>
 
 <div class="af-container">
+    <!-- mensagem de compra concluída com o número do pedido -->
     <div class="af-form-box af-mensagem-sucesso">
         <h2>🎉 Compra Realizada com Sucesso!</h2>
         <div class="af-agradecimento">

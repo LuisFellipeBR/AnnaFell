@@ -1,9 +1,12 @@
 <?php
+// erro.php - tela de erro de login, o processa_login.php manda pra cá quando usuário ou senha estão errados
 if(!isset($_SESSION)) {
     session_start();
 }
+
 include "cons.php";
 require_once "DLL.php";
+// CPF da sessão e quantidade do carrinho (pro menu)
 $cpf_logado   = $_SESSION['cpf_usuario'] ?? '';
 $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 ?>
@@ -19,6 +22,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 <?php include "header.php"; ?>
 
 <div class="af-container">
+    <!-- mensagem de erro e botão pra tentar de novo -->
     <div class="af-form-box af-form-box-centro">
         <h2>Erro no Login</h2>
         <p class="af-erro">❌ Usuário ou senha incorretos!</p>

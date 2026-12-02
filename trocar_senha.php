@@ -1,18 +1,23 @@
 <?php
+// trocar_senha.php - 2ª parte da recuperação de senha: a pessoa digita o código de 6 dígitos que recebeu por e-mail e a nova senha
 session_start();
 include "cons.php";
 require_once "DLL.php";
 
+// só entra aqui quem passou pelo recuperar.php (o CPF fica guardado na sessão)
 if(!isset($_SESSION['recuperar_cpf'])){
     header("Location: login.php");
     exit;
 }
 
+// mensagem de erro, começa vazia
 $erro = "";
 
+// roda quando o formulário foi enviado
 if(isset($_POST['trocar'])){
-    $token = $_POST['token'];
-    $nova_senha = md5($_POST['nova_senha']); // Criptografa a nova senha em MD5
+    extract($_POST); // Cria $token, $nova_senha e $trocar
+    $nova_senha = md5($nova_senha); // Criptografa a nova senha em MD5
+    // CPF que o recuperar.php deixou na sessão
     $cpf = $_SESSION['recuperar_cpf'];
 
     // Verifica se o token bate e se não expirou
@@ -28,10 +33,12 @@ if(isset($_POST['trocar'])){
         $limpar = "UPDATE usuarios SET token_verificacao = NULL, token_expira = NULL WHERE cpf = '$cpf'";
         banco($server, $user, $password, $db, $limpar);
 
+        // o código já foi usado, então limpa a sessão e volta pro login
         unset($_SESSION['recuperar_cpf']);
         header("Location: login.php?senha_alterada=ok");
         exit;
     } else {
+        // código errado ou já vencido: mostra o erro na tela
         $erro = "Código inválido ou expirado! Tente novamente.";
     }
 }
@@ -48,9 +55,11 @@ if(isset($_POST['trocar'])){
 <div class="af-container">
     <div class="af-form-box">
         <h2>Nova Senha</h2>
+        <!-- mostra o erro, se tiver -->
         <?php if(!empty($erro)): ?>
             <div class="af-flash af-flash-erro"><?php echo $erro; ?></div>
         <?php endif; ?>
+        <!-- formulário: código de 6 dígitos + nova senha -->
         <form method="POST" action="trocar_senha.php">
             <div class="af-campo">
                 <label>Código de 6 dígitos (enviado por e-mail):</label>

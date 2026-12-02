@@ -1,24 +1,23 @@
 <?php
+// enviar_email.php - função que manda o e-mail com o código de recuperação de senha
+// usa a biblioteca PHPMailer, que está na pasta vendor (instalada pelo composer)
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-
 require 'vendor/autoload.php';
-
 function enviarEmailRecuperacao($destinatario, $token) {
     $mail = new PHPMailer(true);
     try {
+        // configuração do servidor SMTP do Gmail
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = ''; // E-mail que já funciona
-        $mail->Password   = ''; // A senha de app
+        $mail->Username   = 'fellipe30173643@gmail.com'; // E-mail que já funciona
+        $mail->Password   = 'xnscwhykcfvcqtvm'; // A senha de app
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
-
         $mail->setFrom('fellipe30173643@gmail.com', 'AnnaFell');
         $mail->addAddress($destinatario);
-
         $mail->isHTML(true);
         $mail->Subject = 'Recuperacao de Senha - AnnaFell';
         $mail->Body    = "
@@ -31,8 +30,8 @@ function enviarEmailRecuperacao($destinatario, $token) {
         $mail->send();
         return true;
     } catch (Exception $e) {
-        file_put_contents('erro_email.log', date('Y-m-d H:i:s') . ' - Erro: ' . $mail->ErrorInfo . "\n", FILE_APPEND);
-        return false;
+        error_log('Erro PHPMailer: ' . $mail->ErrorInfo);  
+        echo 'Falha no envio. Consulte o log do PHP.'; 
     }
 }
 ?>

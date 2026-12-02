@@ -1,9 +1,13 @@
 <?php
+// sobre.php - página 'Sobre nós': história da loja, valores e equipe (conteúdo fixo)
+// abre a sessão se ainda não estiver aberta
 if(!isset($_SESSION)) {
     session_start();
 }
+// conexão com o banco e funções
 include "cons.php";
 require_once "DLL.php";
+// CPF da sessão e quantidade do carrinho (pro menu)
 $cpf_logado   = $_SESSION['cpf_usuario'] ?? '';
 $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 ?>
@@ -20,6 +24,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 
 <div class="af-container">
 
+    <!-- título da página -->
     <div class="af-banner-destaque">
         <h1>Sobre Nós</h1>
         <p>CONHEÇA A ANNAFELL</p>
@@ -28,6 +33,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
     <div class="af-form-box af-form-box-extra-grande">
         <h2>🎮 Nossa História</h2>
 
+        <!-- texto da história da loja -->
         <div class="af-conteudo-texto">
             <div class="af-bloco-destaque">
                 <p>
@@ -47,6 +53,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 
             <hr class="af-divisor">
 
+            <!-- valores da loja -->
             <h3 class="af-subtitulo">💡 Nossos Valores</h3>
 
             <p><strong class="af-destaque-texto">✔ Qualidade Garantida:</strong> Só vendemos produtos originais, com garantia.</p>
@@ -56,6 +63,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 
             <hr class="af-divisor">
 
+            <!-- equipe -->
             <h3 class="af-subtitulo">👥 Nossa Equipe</h3>
 
             <p class="af-paragrafo-centro">
@@ -70,6 +78,7 @@ $qtd_carrinho = contarCarrinho($server, $user, $password, $db, $cpf_logado);
 
             <hr class="af-divisor">
 
+            <!-- frase final -->
             <p class="af-citacao-final">
                 "Tecnologia que conecta. Qualidade que transforma."
             </p>

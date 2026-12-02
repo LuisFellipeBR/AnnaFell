@@ -1,4 +1,6 @@
 <?php
+
+// abre a sessão pra poder destruir ela
 if(!isset($_SESSION)) {
     session_start();
 }
