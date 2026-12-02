@@ -1,186 +1,165 @@
-**AnnaFell**
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+|                                                                                                  ***AnnaFell***                                                                                                  |
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
-Venda de Hardware e Periféricos.
 
-Sistema em PHP + MySQL com área do cliente e painel administrativo.
-Migrado de arquivos `.dat` para banco de dados relacional com 4 tabelas:
-`usuarios`, `logins`, `produtos` e `carrinho`.
+ ˚⋆｡˚✿˚⋆｡˚ **Venda de Hardware e Periféricos.** ˚⋆｡˚✿˚⋆｡˚
 
-____________________________________________________________________________________________________________
 
-**Migração de arquivos `.dat` para MySQL**
+Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O projeto foi migrado de arquivos `.dat` para um banco de dados relacional robusto composto por 4 tabelas: `usuarios`, `logins`, `produtos` e `carrinho`.
 
-- Função `banco()` centraliza toda comunicação com o MySQL
-- Toda operação que era `fopen`/`fwrite` virou `INSERT`, `UPDATE`, `SELECT` ou `DELETE`
-- Cadastro, login, venda e carrinho passaram a persistir no banco
-- Sistema de login com indicador no cabeçalho
 
-____________________________________________________________________________________________________________
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-**Cabeçalho reutilizável (`header.php`)**
 
-- Criado `header.php` reutilizável em todas as páginas
-- Avatar/nome clicável que leva ao perfil
-- Mostra estado deslogado ("Não logado" + Entrar)
-- Contador de carrinho dinâmico no menu
+ ˚⋆｡˚✿˚⋆｡˚ **Modelo Lógico do Banco de Dados** ˚⋆｡˚✿˚⋆｡˚ 
 
-____________________________________________________________________________________________________________
 
-**Página "não logado" (`nao_logado.php`)**
+A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, detalhando as chaves primárias (PK), chaves estrangeiras (FK) e os relacionamentos de um para muitos (1:N).
 
-- Criada `nao_logado.php` com aviso e botões organizados
-- Botões empilhados, com hierarquia visual (principal / secundário / terciário)
+<IMAGEM/>
 
-____________________________________________________________________________________________________________
 
-**Foto de perfil**
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-- Upload com validação: tipo (JPG/PNG/GIF via `getimagesize`) e tamanho (máx. 2MB)
-- Arquivo salvo em `img/usuarios/CPF.ext`
-- Caminho gravado na coluna `usuarios.foto`
-- Fallback: mostra inicial do nome quando não há foto
-- Função `form_foto()` no `DLL.php` gera o formulário
-- Flash message com auto-esconder em 4s
 
-____________________________________________________________________________________________________________
+˚⋆｡˚✿˚⋆｡˚ **Telas do Sistema** ˚⋆｡˚✿˚⋆｡˚
 
-**Painel do perfil estilo Mercado Livre**
 
-- Sidebar com abas: Início, Minhas compras, Editar foto, Ajuda, Continuar comprando, Sair
-- URL controla a aba (`perfil.php?aba=...`)
-- Ícones PNG na sidebar (substituindo emojis) com filtro branco automático
-- Cards de resumo na aba Início (compras, itens no carrinho, foto personalizada)
+Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce e do painel administrativo:
 
-____________________________________________________________________________________________________________
+**Vitrine / Loja**
+<IMAGEM/>
 
-**Histórico de compras**
+**Carrinho e Checkout**
+<IMAGEM/>
 
-- Consulta agrupada por `numero_venda`
-- Card por pedido com data, forma de pagamento, itens e total
-- Ordenação decrescente por data
+**Painel do Cliente (Perfil)**
+<IMAGEM/>
 
-____________________________________________________________________________________________________________
+**Painel Administrativo**
+<IMAGEM/>
 
-**Validações de cadastro**
 
-- CPF exatamente 11 dígitos
-- CEP exatamente 8 dígitos
-- `maxlength` e `pattern` no HTML
-- Validação dupla (HTML + PHP)
-- Mensagens de erro via `flash_cadastro`
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-____________________________________________________________________________________________________________
 
-**Segurança no login**
+˚⋆｡˚✿˚⋆｡˚ **Principais Funcionalidades e Arquitetura** ˚⋆｡˚✿˚⋆｡˚
 
-- Login único por CPF — não é mais possível sobrescrever login de outro usuário
-- Escapamento com `addslashes` nos campos de login
-- Cada login aponta para um único CPF
 
-____________________________________________________________________________________________________________
+**Migração e Banco de Dados**
+*   Função `banco()` centraliza toda comunicação com o MySQL.
+*   Operações migradas de `fopen`/`fwrite` para consultas SQL (`INSERT`, `UPDATE`, `SELECT`, `DELETE`).
+*   Sistema de login com indicador visual no cabeçalho.
 
-**Controle de estoque**
+**Cabeçalho Reutilizável (`header.php`)**
+*   Criado para ser incluído em todas as páginas, evitando repetição de código.
+*   Avatar e nome clicáveis que levam ao perfil.
+*   Contador de carrinho dinâmico no menu.
 
-- Estoque visível no card do produto (verde/amarelo/vermelho)
-- Aviso "Últimas X unidades" quando ≤ 10
-- Bloqueio de compra quando estoque = 0
-- Validação ao adicionar ao carrinho (não ultrapassa o disponível)
-- Estoque descontado automaticamente ao finalizar compra
+**Área do Cliente e Perfil**
+*   **Foto de Perfil:** Upload com validação de tipo (JPG/PNG/GIF via `getimagesize`) e tamanho (máx. 2MB). Salvo em `img/usuarios/CPF.ext`. Possui fallback para a inicial do nome.
+*   **Painel estilo Mercado Livre:** Sidebar com abas controladas pela URL (`perfil.php?aba=...`), histórico de compras agrupado por `numero_venda` e cards de resumo.
 
-____________________________________________________________________________________________________________
+**Controle de Estoque e Vendas**
+*   Estoque visível no card do produto (verde/amarelo/vermelho).
+*   Aviso de "Últimas X unidades" quando ≤ 10.
+*   Bloqueio de compra quando o estoque chega a 0.
+*   Estoque descontado automaticamente ao finalizar a compra.
 
-**Métodos HTTP (POST em vez de GET)**
+**Segurança e Métodos HTTP**
+*   Botões de ação (Comprar, Atualizar) usam o método `POST` em vez de `GET` para evitar tráfego de dados na URL.
+*   Validação dupla de CPF (11 dígitos) e CEP (8 dígitos) via HTML5 (`pattern`) e PHP.
+*   Login único por CPF com escapamento de strings (`addslashes`).
 
-- Botão "Comprar" deixou de ser link GET e virou formulário POST
-- Adicionar / remover / atualizar carrinho agora usam POST
-- GET mantido apenas para navegação (filtros de categoria, abas)
-- Nenhuma senha trafega em URL
 
-____________________________________________________________________________________________________________
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-**Estrutura de arquivos**
 
-cons.php Credenciais do banco
-DLL.php Funções: banco(), contarCarrinho(), form_foto()
-enviar_email.php Envio de e-mail (PHPMailer)
-composer.json/.lock Dependências
+˚⋆｡˚✿˚⋆｡˚ **Estrutura de Arquivos** ˚⋆｡˚✿˚⋆｡˚
 
-header.php Cabeçalho/menu reutilizável
-index.php Vitrine (3 níveis: categoria → subcategoria → produtos)
-produtos.php getProdutos() e textoEstoque()
 
-login.php Tela de login
-processa_login.php Autenticação
-logout.php Encerra sessão
-nao_logado.php Página de bloqueio
-erro.php Falha de login
+| Arquivo | Descrição |
+| :--- | :--- |
+| `cons.php` | Credenciais do banco de dados. |
+| `DLL.php` | Funções core: `banco()`, `contarCarrinho()`, `form_foto()`. |
+| `enviar_email.php` | Envio de e-mail (PHPMailer). |
+| `composer.json/.lock`| Dependências do projeto. |
+| `header.php` | Cabeçalho e menu reutilizável. |
+| `index.php` | Vitrine (3 níveis: categoria → subcategoria → produtos). |
+| `produtos.php` | Funções `getProdutos()` e `textoEstoque()`. |
+| `login.php` | Tela de login. |
+| `processa_login.php` | Autenticação de usuário. |
+| `logout.php` | Encerra a sessão. |
+| `nao_logado.php` | Página de bloqueio de acesso. |
+| `erro.php` | Tela de falha de login. |
+| `cadastro1.php` | Cadastro etapa 1 (dados pessoais). |
+| `salvar_usuario.php` | `INSERT`/`UPDATE` na tabela `usuarios`. |
+| `cadastro2.php` | Cadastro etapa 2 (login/senha). |
+| `salvar_login.php` | `INSERT`/`UPDATE` na tabela `logins`. |
+| `carrinho.php` | Adicionar/remover/atualizar/finalizar carrinho. |
+| `confirmar.php` | Revisão antes do pagamento. |
+| `salvar_venda.php` | Finaliza a compra e desconta o estoque. |
+| `perfil.php` | Área do cliente (abas: início/compras/foto/ajuda). |
+| `salvar_foto.php` | Upload de foto de perfil. |
+| `remover_foto.php` | Remove a foto de perfil. |
+| `admin.php` | Painel admin (dashboard/produtos/form/vendas/usuarios). |
+| `recuperar.php` | Recuperação de senha (token por e-mail). |
+| `trocar_senha.php` | Troca de senha usando o token. |
+| `sobre.php` | Página institucional. |
+| `contato.php` | Página de contato. |
+| `css/estilo.css` | Estilos globais do site. |
+| `img/` | Imagens (banners, categorias, produtos, usuários, ícones). |
+| `js/` | Scripts (flash messages, lógica do admin). |
 
-cadastro1.php Cadastro etapa 1 (dados pessoais)
-salvar_usuario.php INSERT/UPDATE em usuarios
-cadastro2.php Cadastro etapa 2 (login/senha)
-salvar_login.php INSERT/UPDATE em logins
 
-carrinho.php Adicionar/remover/atualizar/finalizar
-confirmar.php Revisão antes de pagar
-salvar_venda.php Finaliza compra e desconta estoque
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-perfil.php Área do cliente (inicio/compras/foto/ajuda)
-salvar_foto.php Upload de foto
-remover_foto.php Remove foto
 
-admin.php Painel admin (dashboard/produtos/form/vendas/usuarios)
+˚⋆｡˚✿˚⋆｡˚ **Banco de Dados (`annafell`)** ˚⋆｡˚✿˚⋆｡˚
 
-recuperar.php Recuperação de senha (token por e-mail)
-trocar_senha.php Troca de senha com token
 
-sobre.php Página institucional
-contato.php Página de contato
+*   **`usuarios`** — `cpf` (PK), nome, email, endereço, bairro, cidade, estado, cep, foto, admin, token_verificacao, token_expira.
+*   **`logins`** — `id` (PK), login (UNIQUE), senha (MD5), cpf (FK → usuarios.cpf).
+*   **`produtos`** — `id` (PK), nome, descrição, preço, imagem, categoria, subcategoria, estoque, ativo.
+*   **`carrinho`** — `id` (PK), cpf_usuario (FK), id_produto (FK), quantidade, preco_unitario, subtotal, status (`carrinho`/`finalizado`), numero_venda, forma_pagamento, data_finalizacao, adicionado_em.
 
-css/estilo.css Estilos
-img/ Imagens (banner, categorias, produtos, usuários, ícones)
 
-____________________________________________________________________________________________________________
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-**Banco de dados (`annafell`)**
 
-**`usuarios`** — `cpf` (PK), nome, email, endereço, bairro, cidade, estado, cep,
-foto, admin, token_verificacao, token_expira.
+˚⋆｡˚✿˚⋆｡˚ **Como Executar** ˚⋆｡˚✿˚⋆｡˚
 
-**`logins`** — `id` (PK), login (UNIQUE), senha (MD5), cpf (FK → usuarios.cpf).
 
-**`produtos`** — `id` (PK), nome, descrição, preço, imagem, categoria,
-subcategoria, estoque, ativo.
+1. Tenha instalado: PHP 7+, MySQL/MariaDB e Composer.
+2. Crie o banco `annafell` e importe o schema com as 4 tabelas.
+3. Configure o arquivo `cons.php` com as credenciais do seu MySQL.
+4. Rode o comando `composer install` no terminal para baixar as dependências.
+5. Acesse `http://localhost/annafell/index.php` no navegador.
+6. Para acessar a área de administrador, rode no banco: 
+   `UPDATE usuarios SET admin = 1 WHERE cpf = 'SEU_CPF';`
 
-**`carrinho`** — `id` (PK), cpf_usuario (FK), id_produto (FK), quantidade,
-preco_unitario, subtotal, status (`carrinho`/`finalizado`), numero_venda,
-forma_pagamento, data_finalizacao, adicionado_em.
 
-____________________________________________________________________________________________________________
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-**Como executar**
 
-1. PHP 7+, MySQL/MariaDB, Composer
-2. Criar o banco `annafell` e importar o schema com as 4 tabelas
-3. Configurar `cons.php` com as credenciais do MySQL
-4. `composer install`
-5. Acessar `http://localhost/annafell/index.php`
-6. Para admin: `UPDATE usuarios SET admin = 1 WHERE cpf = 'SEU_CPF';`
+˚⋆｡˚✿˚⋆｡˚ **Limitações Conhecidas (Melhorias Futuras)** ˚⋆｡˚✿˚⋆｡˚
 
-____________________________________________________________________________________________________________
 
-**Limitações conhecidas**
+*   **Senhas em MD5:** Recomendado migrar para `password_hash()` / `password_verify()`.
+*   **Queries sem prepared statements:** Existe risco de SQL Injection; o ideal é usar PDO com *bind param*.
+*   **Ações do admin via GET:** Ações como desativar produto e promover usuário não possuem token CSRF.
+*   **Finalização de compra:** Não utiliza transações (BEGIN/COMMIT) no banco de dados.
+*   **Credenciais no código:** Arquivos `cons.php` e `enviar_email.php` contêm senhas expostas.
+*   **Envio de e-mail:** Apresenta falha de autenticação SMTP em alguns servidores locais.
+*   **Gestão de Usuários:** Não há exclusão de usuário (o admin apenas promove/rebaixa).
+*   **Produtos:** Utiliza *soft delete* (coluna `ativo`), preservando o histórico de vendas.
 
-- Senhas em MD5 — recomendado `password_hash()` / `password_verify()`
-- Queries sem prepared statements — risco de SQL Injection
-- Ações do admin via GET (desativar, promover) sem token CSRF
-- Finalização de compra sem transação
-- Credenciais no código (`cons.php` e `enviar_email.php`)
-- Envio de e-mail com falha de autenticação SMTP
-- Sem DELETE de usuário — o admin só promove/rebaixa
-- Soft delete de produto — preserva histórico de vendas
 
-____________________________________________________________________________________________________________
+════════════════════════════════════════════════════════════════════════════════════════════════════════════ ∘◦♡◦∘ ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
-**Autores**
+
+˚⋆｡˚✿˚⋆｡˚ **Autores** ˚⋆｡˚✿˚⋆｡˚
+
 
 Desenvolvido por **Anna Engelhardt** e **Luís Brito** © 2026.
