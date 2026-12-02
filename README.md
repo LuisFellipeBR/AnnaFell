@@ -1,6 +1,6 @@
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-|                                              ***AnnaFell***                                             |
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+|                                           ***AnnaFell***                                          |
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━•°•☆•°•━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
 
 
@@ -10,7 +10,7 @@
 Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O projeto foi migrado de arquivos `.dat` para um banco de dados relacional robusto composto por 4 tabelas: `usuarios`, `logins`, `produtos` e `carrinho`.
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
  ˚⋆｡˚✿˚⋆｡˚ **Modelo Lógico do Banco de Dados** ˚⋆｡˚✿˚⋆｡˚ 
 
@@ -21,7 +21,7 @@ A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, det
 <img width="1536" height="1024" alt="banco" src="https://github.com/user-attachments/assets/4e935d27-60ba-4b81-93e3-63d2a77982d5" />
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 
 ˚⋆｡˚✿˚⋆｡˚ **Telas do Sistema** ˚⋆｡˚✿˚⋆｡˚
@@ -49,7 +49,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
 <img width="631" height="953" alt="editproduto" src="https://github.com/user-attachments/assets/daf9187c-d0fb-4198-b4d5-d5359302f635" />
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 
 ˚⋆｡˚✿˚⋆｡˚ **Principais Funcionalidades e Arquitetura** ˚⋆｡˚✿˚⋆｡˚
@@ -81,7 +81,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
 *   Login único por CPF com escapamento de strings (`addslashes`).
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 
 ˚⋆｡˚✿˚⋆｡˚ **Estrutura de Arquivos** ˚⋆｡˚✿˚⋆｡˚
@@ -121,7 +121,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
 | `js/` | Scripts (flash messages, lógica do admin). |
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 
 ˚⋆｡˚✿˚⋆｡˚ **Banco de Dados (`annafell`)** ˚⋆｡˚✿˚⋆｡˚
@@ -133,7 +133,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
 *   **`carrinho`** — `id` (PK), cpf_usuario (FK), id_produto (FK), quantidade, preco_unitario, subtotal, status (`carrinho`/`finalizado`), numero_venda, forma_pagamento, data_finalizacao, adicionado_em.
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 
 ˚⋆｡˚✿˚⋆｡˚ **Como Executar** ˚⋆｡˚✿˚⋆｡˚
@@ -148,8 +148,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
    `UPDATE usuarios SET admin = 1 WHERE cpf = 'SEU_CPF';`
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
-
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 ˚⋆｡˚✿˚⋆｡˚ **Limitações Conhecidas (Melhorias Futuras)** ˚⋆｡˚✿˚⋆｡˚
 
@@ -164,8 +163,7 @@ Aqui estão algumas capturas de tela demonstrando o funcionamento do e-commerce 
 *   **Produtos:** Utiliza *soft delete* (coluna `ativo`), preservando o histórico de vendas.
 
 
-═══════════════════════════════════════════════════ ∘◦♡◦∘ ═══════════════════════════════════════════════════
-
+════════════════════════════════════════════════ ∘◦♡◦∘ ════════════════════════════════════════════════
 
 ˚⋆｡˚✿˚⋆｡˚ **Autores** ˚⋆｡˚✿˚⋆｡˚
 
