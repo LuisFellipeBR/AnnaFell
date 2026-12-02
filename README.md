@@ -17,7 +17,7 @@ Sistema completo em PHP + MySQL com área do cliente e painel administrativo. O 
 
 A imagem abaixo ilustra a estrutura relacional do banco de dados `annafell`, detalhando as chaves primárias (PK), chaves estrangeiras (FK) e os relacionamentos de um para muitos (1:N).
 
-<img width="1600" height="898" alt="carrinho" src="https://github.com/user-attachments/assets/cdfc3f4a-6e5d-490b-95f5-be07cadcd47b" />
+<img width="1600" height="898" alt="carrinho" src="imgReadme/" />
 
 
 
