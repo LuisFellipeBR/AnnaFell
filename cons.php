@@ -1,6 +1,6 @@
 <?php
 $server   = "localhost";
 $user     = "root";
-$password = "189312@Luis";           
+$password = "";           
 $db       = "annafell";
 ?>
